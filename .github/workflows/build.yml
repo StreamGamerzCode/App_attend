@@ -1,0 +1,24 @@
+name: Build APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: flutter create attendance_app
+      - run: cp -r app/lib app/android attendance_app/
+      - run: flutter pub add flutter_blue_plus:^1.35.0 http permission_handler shared_preferences
+        working-directory: attendance_app
+      - run: flutter build apk --debug
+        working-directory: attendance_app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: attendance-apk
+          path: attendance_app/build/app/outputs/flutter-apk/app-debug.apk
