@@ -14,6 +14,7 @@ jobs:
           channel: stable
       - run: flutter create attendance_app
       - run: cp -r app/lib app/android attendance_app/
+      - run: sed -i 's/compileSdk = .*/compileSdk = 37/' attendance_app/android/app/build.gradle.kts
       - run: flutter pub add flutter_blue_plus:^1.35.0 http permission_handler shared_preferences
         working-directory: attendance_app
       - run: flutter build apk --debug
